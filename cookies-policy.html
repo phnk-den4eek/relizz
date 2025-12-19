@@ -1,0 +1,833 @@
+<!-- cookies-policy.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посібник: Безпека та Політика — DocsSite</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #1f2937;
+      --light: #f3f4f6;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #ffffff;
+      display: flex;
+        overflow: auto;
+    }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(135deg, var(--dark) 0%, #111827 100%);
+      color: white;
+      padding: 30px 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-link:hover::before {
+      height: 20px;
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+      border-left-color: var(--primary);
+    }
+
+    .nav-link i {
+      font-size: 18px;
+    }
+
+    .sidebar-footer {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      right: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 40px;
+      background: linear-gradient(to bottom, #fafafa, #ffffff);
+      overflow-y: auto;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 900px;
+      margin-top: 6px;
+    }
+
+    .content-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .policy-section {
+      background: white;
+      padding: 35px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-section h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .policy-section p {
+      color: var(--gray);
+      margin-bottom: 15px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .policy-section ol,
+    .policy-section ul {
+      margin-left: 25px;
+      margin-bottom: 15px;
+    }
+
+    .policy-section li {
+      color: var(--gray);
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+
+    .cookie-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .cookie-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .cookie-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .cookie-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cookie-card h4 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .cookie-card p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .cookie-example {
+      background: #f3f4f6;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--dark);
+      font-family: 'Courier New', monospace;
+    }
+
+    .security-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .security-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      background: #f0fdf4;
+      border: 2px solid var(--success);
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 140px;
+    }
+
+    .security-item .check {
+      font-size: 24px;
+      color: var(--success);
+      min-width: 30px;
+      font-weight: 700;
+    }
+
+    .security-item h4 {
+      font-size: 16px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .security-item p {
+      flex: 1;
+      white-space: normal;
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .browser-guide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .browser-item {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .browser-item h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .browser-item ol {
+      margin-left: 20px;
+      list-style: decimal;
+    }
+
+    .browser-item li {
+      color: var(--gray);
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rights-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .right-item {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .right-item h4 {
+      font-size: 16px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .right-item p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    .contact-box p {
+      margin-bottom: 15px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .contact-box ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .contact-box ul li {
+      margin-bottom: 10px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .contact-box a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .contact-box a:hover {
+      border-bottom-color: white;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 15px 10px;
+      }
+
+      .logo-container {
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        display: none;
+      }
+
+      nav {
+        gap: 5px;
+      }
+
+      .nav-link {
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .nav-link span {
+        display: none;
+      }
+
+      main {
+        margin-left: 70px;
+        padding: 25px 20px;
+      }
+
+      .page-header h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        width: 60px;
+      }
+
+      main {
+        margin-left: 60px;
+        padding: 15px 10px;
+      }
+
+      .page-header h1 {
+        font-size: 20px;
+      }
+
+      .cookie-types {
+        grid-template-columns: 1fr;
+      }
+
+      .security-points {
+        grid-template-columns: 1fr;
+      }
+
+      .rights-list {
+        grid-template-columns: 1fr;
+      }
+
+      .browser-guide {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-icon">📚</div>
+    <div class="logo">Docs<span>Site</span></div>
+  </div>
+  <nav>
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i>
+      <span>Огляд</span>
+    </a>
+    <a class="nav-link" href="getting-started.html">
+      <i class="fas fa-rocket"></i>
+      <span>Швидкий старт</span>
+    </a>
+    <a class="nav-link" href="api.html">
+      <i class="fas fa-code"></i>
+      <span>API</span>
+    </a>
+    <a class="nav-link active" href="cookies-policy.html">
+      <i class="fas fa-shield"></i>
+      <span>Політика</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v2.0.1</p>
+  </div>
+</aside>
+
+<main>
+  <header class="page-header">
+    <h1>🔒 Посібник: Безпека та Політика DocsSite</h1>
+    <p class="subtitle">Дізнайтеся про захист даних, cookies та умови використання платформи</p>
+  </header>
+
+  <div class="content-wrapper">
+    <section class="policy-section">
+      <h3>📋 Про платформу DocsSite</h3>
+      <p>
+        DocsSite — це сучасна платформа для управління та розповсюдження технічної документації. 
+        Ми прагнемо забезпечити найвищий рівень безпеки та конфіденційності для всіх наших користувачів.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h3>🍪 Типи Cookies, які використовує DocsSite</h3>
+      
+      <div class="cookie-types">
+        <div class="cookie-card">
+          <div class="cookie-badge">Необхідні</div>
+          <h4>Необхідні Cookies</h4>
+          <p>
+            Ці cookies забезпечують функціонування платформи DocsSite, включаючи автентифікацію користувача 
+            та збереження сеансу роботи. Без них система не може нормально працювати.
+          </p>
+          <p class="cookie-example"><strong>Приклади:</strong> session_id, auth_token, workspace_id</p>
+        </div>
+
+        <div class="cookie-card">
+          <div class="cookie-badge">Аналітичні</div>
+          <h4>Аналітичні Cookies</h4>
+          <p>
+            Допомагають нам розуміти, як користувачи взаємодіють з платформою DocsSite. 
+            Збирають анонімну статистику про переглядання документів та роботу системи.
+          </p>
+          <p class="cookie-example"><strong>Приклади:</strong> Google Analytics, Mixpanel tracking</p>
+        </div>
+
+        <div class="cookie-card">
+          <div class="cookie-badge">Функціональні</div>
+          <h4>Функціональні Cookies</h4>
+          <p>
+            Запам'ятовують ваші налаштування та переваги роботи з платформою. 
+            Дозволяють персоналізувати інтерфейс під вашим потребам.
+          </p>
+          <p class="cookie-example"><strong>Приклади:</strong> тема оформлення, мова, розмір шрифту</p>
+        </div>
+
+        <div class="cookie-card">
+          <div class="cookie-badge">Безпека</div>
+          <h4>Cookies безпеки</h4>
+          <p>
+            Використовуються для захисту від вторгнень та шахрайства. 
+            Відслідковують підозрілу активність та захищають облік користувача.
+          </p>
+          <p class="cookie-example"><strong>Приклади:</strong> CSRF token, security_token, fraud_detection</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <h3>🔐 Як DocsSite захищає ваші дані</h3>
+      <div class="security-points">
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Шифрування даних</h4>
+          <p>Всі дані передаються через захищене SSL/TLS з'єднання (HTTPS) з шифруванням 256-бітовим ключем</p>
+        </div>
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Контроль доступу</h4>
+          <p>Ролева система дозволів (RBAC) гарантує, що користувачи мають доступ тільки до дозволених документів</p>
+        </div>
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Двофакторна аутентифікація</h4>
+          <p>Додатковий рівень захисту обліку через 2FA (SMS, email, authenticator app)</p>
+        </div>
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Резервні копії</h4>
+          <p>Автоматичні щоденні резервні копії всіх документів з можливістю відновлення</p>
+        </div>
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Моніторинг безпеки</h4>
+          <p>24/7 моніторинг системи безпеки та регулярні перевірки на вразливості</p>
+        </div>
+        <div class="security-item">
+          <span class="check">✓</span>
+          <h4>Аудит логів</h4>
+          <p>Всі дії користувачів реєструються та можуть бути перевірені для compliance</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <h3>⚙️ Як керувати Cookies у DocsSite</h3>
+      
+      <div class="browser-guide">
+        <div class="browser-item">
+          <h4>🌐 Налаштування в Chrome</h4>
+          <ol>
+            <li>Відкрити Параметри → Приватність і безпека</li>
+            <li>Перейти до "Cookies та інші дані сайтів"</li>
+            <li>Знайти docssite.com та вибрати рівень дозволів</li>
+            <li>Зберегти налаштування</li>
+          </ol>
+        </div>
+
+        <div class="browser-item">
+          <h4>🦊 Налаштування в Firefox</h4>
+          <ol>
+            <li>Відкрити Параметри → Приватність &amp; Безпека</li>
+            <li>Прокрутити до "Cookies та дані сайтів"</li>
+            <li>Вибрати "Керування винятками"</li>
+            <li>Додати docssite.com до списку</li>
+          </ol>
+        </div>
+
+        <div class="browser-item">
+          <h4>🧭 Налаштування в Safari</h4>
+          <ol>
+            <li>Відкрити Параметри → Приватність</li>
+            <li>Вибрати вкладку "Cookies і дані вебсайту"</li>
+            <li>Знайти DocsSite у списку</li>
+            <li>Налаштувати правила</li>
+          </ol>
+        </div>
+
+        <div class="browser-item">
+          <h4>🔵 Налаштування в Edge</h4>
+          <ol>
+            <li>Відкрити Параметри → Приватність, пошук та служби</li>
+            <li>Перейти до "Cookies та інші дані"</li>
+            <li>Знайти docssite.com</li>
+            <li>Вибрати рівень дозволів</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <h3>👤 Ваші права на платформі DocsSite</h3>
+      <div class="rights-list">
+        <div class="right-item">
+          <h4>Право на доступ</h4>
+          <p>Ви маєте право дізнатися, які дані ми збираємо про вас та як їх використовуємо</p>
+        </div>
+        <div class="right-item">
+          <h4>Право на коригування</h4>
+          <p>Ви можете оновити, змінити або виправити ваші персональні дані у будь-який час через параметри профілю</p>
+        </div>
+        <div class="right-item">
+          <h4>Право на видалення</h4>
+          <p>Ви можете попросити видалити ваш облік та всі пов'язані дані (право бути забутим)</p>
+        </div>
+        <div class="right-item">
+          <h4>Право на портативність</h4>
+          <p>Ви можете експортувати всі ваші документи та дані в стандартному форматі</p>
+        </div>
+        <div class="right-item">
+          <h4>Право на заперечення</h4>
+          <p>Ви можете заперечити обробку ваших даних для маркетингу або аналітики</p>
+        </div>
+        <div class="right-item">
+          <h4>Право на скаргу</h4>
+          <p>Ви маєте право подати скаргу в уповноважені органи щодо нашої обробки даних</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <h3>📱 Використання персональних даних</h3>
+      <p>
+        DocsSite збирає та використовує персональні дані тільки для забезпечення якості послуг:
+      </p>
+      <ul>
+        <li><strong>Облікові дані:</strong> ім'я, email, пароль для автентифікації</li>
+        <li><strong>Дані профілю:</strong> фото, посада, компанія (опціонально)</li>
+        <li><strong>Дані активності:</strong> документи, які ви переглядали та редагували</li>
+        <li><strong>Технічні дані:</strong> IP адреса, тип браузера для усунення неполадок</li>
+        <li><strong>Дані спілкування:</strong> повідомлення в системі та коментарі</li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h3>🌍 Нормативні акти щодо захисту даних</h3>
+      <p>
+        DocsSite відповідає всім основним законам про захист персональних даних:
+      </p>
+      <ul>
+        <li>✓ ЗАКОН ПРО ЗАХИСТ ПЕРСОНАЛЬНИХ ДАНИХ (Україна)</li>
+        <li>✓ GDPR (Європейський Союз)</li>
+        <li>✓ CCPA (Каліфорнія, США)</li>
+        <li>✓ PDPA (Таїланд)</li>
+        <li>✓ LGPD (Бразилія)</li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h3>📞 Контактна інформація для питань безпеки</h3>
+      <div class="contact-box">
+        <p><strong>Якщо у вас є питання щодо безпеки, cookies або захисту даних:</strong></p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:security@docssite.com">security@docssite.com</a></li>
+          <li><strong>Гарячу лінію:</strong> <a href="tel:+380123456789">+38 (01) 234-56-789</a></li>
+          <li><strong>Онлайн чат:</strong> Доступний 24/7 в підтримці</li>
+          <li><strong>Фізична адреса:</strong> м. Київ, вул. Мрії, 42, офіс 100</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <h3>📅 Інформація про поточну політику</h3>
+      <p>
+        <strong>Дата останнього оновлення:</strong> 17 грудня 2025 року<br>
+        <strong>Версія політики:</strong> 2.0.1<br>
+        <strong>Статус:</strong> Активна та дійсна
+      </p>
+      <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--gray); font-size: 14px;">
+        Ми залишаємо за собою право оновлювати цю політику в будь-який час. 
+        Важливі зміни будуть повідомлені користувачам поштою.
+      </p>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Active Link Highlighting
+  function highlightActiveLink() {
+    const currentLocation = location.pathname.split('/').pop() || 'index.html'
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active')
+      if (link.href.includes(currentLocation)) {
+        link.classList.add('active')
+      }
+    })
+  }
+
+  highlightActiveLink()
+
+  // Scroll Animation
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1'
+        entry.target.style.transform = 'translateY(0)'
+        observer.unobserve(entry.target)
+      }
+    })
+  }, observerOptions)
+
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('📚 DocsSite — Посібник з управління документацією завантажений!')
+    
+    const animateElements = document.querySelectorAll(
+      '.policy-section, .page-header'
+    )
+    
+    animateElements.forEach(el => {
+      el.style.opacity = '0'
+      el.style.transform = 'translateY(20px)'
+      el.style.transition = 'all 0.6s ease'
+      observer.observe(el)
+    })
+
+    createBackToTopButton()
+  })
+
+  // Back to Top Button
+  function createBackToTopButton() {
+    const button = document.createElement('button')
+    button.id = 'back-to-top'
+    button.innerHTML = '⬆️'
+    button.style.cssText = `
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    `
+    
+    document.body.appendChild(button)
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        button.style.display = 'flex'
+        button.style.alignItems = 'center'
+        button.style.justifyContent = 'center'
+      } else {
+        button.style.display = 'none'
+      }
+    })
+    
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+  }
+
+  // Performance Monitoring
+  if (window.performance && window.performance.timing) {
+    window.addEventListener('load', () => {
+      const perfData = window.performance.timing
+      const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart
+      console.log('⏱️ Час завантаження: ' + pageLoadTime + 'ms')
+    })
+  }
+</script>
+
+</body>
+</html>

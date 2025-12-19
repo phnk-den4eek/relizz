@@ -1,0 +1,816 @@
+<!-- api.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посібник: API Довідник — DocsSite</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #1f2937;
+      --light: #f3f4f6;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #ffffff;
+      display: flex;
+        overflow: auto;
+    }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(135deg, var(--dark) 0%, #111827 100%);
+      color: white;
+      padding: 30px 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-link:hover::before {
+      height: 20px;
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+      border-left-color: var(--primary);
+    }
+
+    .nav-link i {
+      font-size: 18px;
+    }
+
+    .sidebar-footer {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      right: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 40px;
+      background: linear-gradient(to bottom, #fafafa, #ffffff);
+      overflow-y: auto;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 900px;
+      margin-top: 6px;
+    }
+
+    .content-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .api-section {
+      background: white;
+      padding: 35px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .api-section h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: var(--dark);
+      font-family: 'Courier New', monospace;
+    }
+
+    .api-section h4 {
+      font-size: 16px;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .api-section p {
+      color: var(--gray);
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .api-table {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .api-table table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .api-table thead {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .api-table th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .api-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .api-table td code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--primary);
+      font-family: 'Courier New', monospace;
+    }
+
+    .api-table tr:hover {
+      background: #f9fafb;
+    }
+
+    .events-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .event-item {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      font-family: 'Courier New', monospace;
+      color: var(--dark);
+    }
+
+    .code-block {
+      background: #1f2937;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .code-header {
+      background: #111827;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #374151;
+    }
+
+    .code-header span {
+      color: #9ca3af;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: #374151;
+      color: #e5e7eb;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .copy-btn:hover {
+      background: #4b5563;
+      color: white;
+    }
+
+    .code-block pre {
+      padding: 20px;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-block code {
+      color: #e5e7eb;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 15px 10px;
+      }
+
+      .logo-container {
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        display: none;
+      }
+
+      nav {
+        gap: 5px;
+      }
+
+      .nav-link {
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .nav-link span {
+        display: none;
+      }
+
+      main {
+        margin-left: 70px;
+        padding: 25px 20px;
+      }
+
+      .page-header h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        width: 60px;
+      }
+
+      main {
+        margin-left: 60px;
+        padding: 15px 10px;
+      }
+
+      .page-header h1 {
+        font-size: 20px;
+      }
+
+      .events-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-icon">📚</div>
+    <div class="logo">Docs<span>Site</span></div>
+  </div>
+  <nav>
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i>
+      <span>Огляд</span>
+    </a>
+    <a class="nav-link" href="getting-started.html">
+      <i class="fas fa-rocket"></i>
+      <span>Швидкий старт</span>
+    </a>
+    <a class="nav-link active" href="api.html">
+      <i class="fas fa-code"></i>
+      <span>API</span>
+    </a>
+    <a class="nav-link" href="cookies-policy.html">
+      <i class="fas fa-shield"></i>
+      <span>Політика</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v2.0.1</p>
+  </div>
+</aside>
+
+<main>
+  <header class="page-header">
+    <h1>Посібник: API Довідник</h1>
+    <p class="subtitle">Повна документація всіх методів та параметрів DocsSite API</p>
+  </header>
+
+  <div class="content-wrapper">
+    <section class="api-section">
+      <h3>📦 docssite.init(config)</h3>
+      <p>Ініціалізує DocsSite з заданою конфігурацією</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Тип</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>apiKey</code></td>
+              <td>string</td>
+              <td>Ключ API для автентифікації</td>
+            </tr>
+            <tr>
+              <td><code>workspace</code></td>
+              <td>string</td>
+              <td>Назва робочого простору</td>
+            </tr>
+            <tr>
+              <td><code>baseUrl</code></td>
+              <td>string</td>
+              <td>URL сервера DocsSite</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">docssite.init({
+  apiKey: 'your-api-key-here',
+  workspace: 'my-docs',
+  baseUrl: 'https://api.docssite.com'
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>📝 docssite.createDocument(options)</h3>
+      <p>Створює новий документ в системі</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Опція</th>
+              <th>Тип</th>
+              <th>Обов'язковий</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>title</code></td>
+              <td>string</td>
+              <td>✓</td>
+              <td>Назва документа</td>
+            </tr>
+            <tr>
+              <td><code>category</code></td>
+              <td>string</td>
+              <td>✓</td>
+              <td>Категорія документа</td>
+            </tr>
+            <tr>
+              <td><code>description</code></td>
+              <td>string</td>
+              <td></td>
+              <td>Короткий опис</td>
+            </tr>
+            <tr>
+              <td><code>tags</code></td>
+              <td>array</td>
+              <td></td>
+              <td>Теги для класифікації</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const document = docssite.createDocument({
+  title: 'Посібник користувача',
+  category: 'Основи',
+  description: 'Розширений посібник для нових користувачів',
+  tags: ['guide', 'users', 'tutorial']
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>💾 document.save()</h3>
+      <p>Зберігає документ на сервері</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">document.content = '# Назва документа\n\nЗміст документа...'
+await document.save()
+  .then(() => console.log('Документ збережений'))
+  .catch(err => console.error('Помилка:', err))</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🌐 document.publish(options)</h3>
+      <p>Опублікує документ для всіх користувачів</p>
+      
+      <div class="api-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Тип</th>
+              <th>Опис</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>visibility</code></td>
+              <td>string</td>
+              <td>'public' | 'private' | 'draft'</td>
+            </tr>
+            <tr>
+              <td><code>allowComments</code></td>
+              <td>boolean</td>
+              <td>Дозволити коментарі читачів</td>
+            </tr>
+            <tr>
+              <td><code>enableVersioning</code></td>
+              <td>boolean</td>
+              <td>Включити контроль версій</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">await document.publish({
+  visibility: 'public',
+  allowComments: true,
+  enableVersioning: true
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>👥 document.shareWith(emails)</h3>
+      <p>Надає доступ до документа іншим користувачам</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">document.shareWith([
+  'team@company.com',
+  'john@company.com'
+])
+
+document.setPermissions('john@company.com', 'editor')</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🔍 docssite.search(query)</h3>
+      <p>Пошук документів за ключовими словами</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const results = await docssite.search('документація')
+
+results.forEach(doc => {
+  console.log(doc.title)
+  console.log(doc.category)
+  console.log(doc.relevance)
+})</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>📊 docssite.getAnalytics(documentId)</h3>
+      <p>Отримує аналітику документа</p>
+      
+      <h4>Приклад:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const analytics = await docssite.getAnalytics(documentId)
+
+console.log('Перегляди:', analytics.views)
+console.log('Унікальні користувачі:', analytics.uniqueUsers)
+console.log('Час читання:', analytics.avgReadTime)
+console.log('Останній перегляд:', analytics.lastViewed)</code></pre>
+      </div>
+    </section>
+
+    <section class="api-section">
+      <h3>🎯 Доступні події</h3>
+      <p>Події, які можна відловлювати для обробки подій</p>
+      
+      <div class="events-list">
+        <div class="event-item">
+          <code>document:created</code> - Документ створений
+        </div>
+        <div class="event-item">
+          <code>document:updated</code> - Документ оновлений
+        </div>
+        <div class="event-item">
+          <code>document:published</code> - Документ опублікований
+        </div>
+        <div class="event-item">
+          <code>document:deleted</code> - Документ видалений
+        </div>
+        <div class="event-item">
+          <code>comment:added</code> - Додано коментар
+        </div>
+        <div class="event-item">
+          <code>user:invited</code> - Користувач запрошений
+        </div>
+      </div>
+
+      <h4>Приклад обробки події:</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">docssite.on('document:published', (data) => {
+  console.log('Документ опублікований:', data.title)
+  console.log('Час:', data.timestamp)
+})
+
+docssite.on('comment:added', (comment) => {
+  console.log('Новий коментар від:', comment.author)
+  console.log('Текст:', comment.text)
+})</code></pre>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  // Highlight.js initialization
+  if (typeof hljs !== 'undefined') {
+    hljs.highlightAll()
+  }
+
+  // Copy Code Function
+  function copyCode(button) {
+    const codeBlock = button.parentElement.nextElementSibling
+    const code = codeBlock.querySelector('code').textContent
+    
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = button.textContent
+      button.textContent = '✓ Скопійовано'
+      button.style.background = '#10b981'
+      
+      setTimeout(() => {
+        button.textContent = originalText
+        button.style.background = ''
+      }, 1500)
+    }).catch(err => {
+      console.error('Помилка копіювання:', err)
+      button.textContent = '✗ Помилка'
+    })
+  }
+
+  // Active Link Highlighting
+  function highlightActiveLink() {
+    const currentLocation = location.pathname.split('/').pop() || 'index.html'
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active')
+      if (link.href.includes(currentLocation)) {
+        link.classList.add('active')
+      }
+    })
+  }
+
+  highlightActiveLink()
+
+  // Scroll Animation
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1'
+        entry.target.style.transform = 'translateY(0)'
+        observer.unobserve(entry.target)
+      }
+    })
+  }, observerOptions)
+
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('📚 DocsSite — Посібник з управління документацією завантажений!')
+    
+    const animateElements = document.querySelectorAll('.api-section, .page-header')
+    
+    animateElements.forEach(el => {
+      el.style.opacity = '0'
+      el.style.transform = 'translateY(20px)'
+      el.style.transition = 'all 0.6s ease'
+      observer.observe(el)
+    })
+
+    createBackToTopButton()
+  })
+
+  // Back to Top Button
+  function createBackToTopButton() {
+    const button = document.createElement('button')
+    button.id = 'back-to-top'
+    button.innerHTML = '⬆️'
+    button.style.cssText = `
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    `
+    
+    document.body.appendChild(button)
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        button.style.display = 'flex'
+        button.style.alignItems = 'center'
+        button.style.justifyContent = 'center'
+      } else {
+        button.style.display = 'none'
+      }
+    })
+    
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+  }
+
+  // Performance Monitoring
+  if (window.performance && window.performance.timing) {
+    window.addEventListener('load', () => {
+      const perfData = window.performance.timing
+      const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart
+      console.log('⏱️ Час завантаження: ' + pageLoadTime + 'ms')
+    })
+  }
+</script>
+
+</body>
+</html>

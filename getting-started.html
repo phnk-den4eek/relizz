@@ -1,0 +1,647 @@
+<!-- getting-started.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Посібник: Швидкий старт — DocsSite</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #1f2937;
+      --light: #f3f4f6;
+      --gray: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #ffffff;
+      display: flex;
+        overflow: auto;
+    }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(135deg, var(--dark) 0%, #111827 100%);
+      color: white;
+      padding: 30px 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 0;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: height 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .nav-link:hover::before {
+      height: 20px;
+    }
+
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+      border-left-color: var(--primary);
+    }
+
+    .nav-link i {
+      font-size: 18px;
+    }
+
+    .sidebar-footer {
+      position: absolute;
+      bottom: 30px;
+      left: 20px;
+      right: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    main {
+      margin-left: 280px;
+      flex: 1;
+      padding: 40px;
+      background: linear-gradient(to bottom, #fafafa, #ffffff);
+      overflow-y: auto;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .page-header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .page-header .subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 900px;
+      margin-top: 6px;
+    }
+
+    .content-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step-section {
+      background: white;
+      padding: 35px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+      position: relative;
+    }
+
+    .step-number {
+      position: absolute;
+      left: -45px;
+      top: 35px;
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-section h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .step-section p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .code-block {
+      background: #1f2937;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .code-header {
+      background: #111827;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #374151;
+    }
+
+    .code-header span {
+      color: #9ca3af;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: #374151;
+      color: #e5e7eb;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .copy-btn:hover {
+      background: #4b5563;
+      color: white;
+    }
+
+    .code-block pre {
+      padding: 20px;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-block code {
+      color: #e5e7eb;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .tips-section {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      padding: 40px;
+      border-radius: 12px;
+      margin: 30px 0;
+    }
+
+    .tips-section h3 {
+      font-size: 24px;
+      margin-bottom: 30px;
+      color: var(--dark);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .tip-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tip-card h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .tip-card p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 15px 10px;
+      }
+
+      .logo-container {
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        display: none;
+      }
+
+      nav {
+        gap: 5px;
+      }
+
+      .nav-link {
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .nav-link span {
+        display: none;
+      }
+
+      main {
+        margin-left: 70px;
+        padding: 25px 20px;
+      }
+
+      .step-number {
+        position: static;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        margin-bottom: 15px;
+      }
+
+      .page-header h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        width: 60px;
+      }
+
+      main {
+        margin-left: 60px;
+        padding: 15px 10px;
+      }
+
+      .page-header h1 {
+        font-size: 20px;
+      }
+
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-icon">📚</div>
+    <div class="logo">Docs<span>Site</span></div>
+  </div>
+  <nav>
+    <a class="nav-link" href="index.html">
+      <i class="fas fa-home"></i>
+      <span>Огляд</span>
+    </a>
+    <a class="nav-link active" href="getting-started.html">
+      <i class="fas fa-rocket"></i>
+      <span>Швидкий старт</span>
+    </a>
+    <a class="nav-link" href="api.html">
+      <i class="fas fa-code"></i>
+      <span>API</span>
+    </a>
+    <a class="nav-link" href="cookies-policy.html">
+      <i class="fas fa-shield"></i>
+      <span>Політика</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <p>v2.0.1</p>
+  </div>
+</aside>
+
+<main>
+  <header class="page-header">
+    <h1>Посібник: Швидкий старт</h1>
+    <p class="subtitle">Почніть використовувати DocsSite за 4 простих кроки</p>
+  </header>
+
+  <div class="content-wrapper">
+    <section class="step-section">
+      <div class="step-number">1</div>
+      <h3>Встановлення та реєстрація</h3>
+      <p>Завантажте та встановіть DocsSite на ваш сервер або використовуйте хмарну версію:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>Terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-bash">npm install docssite
+docssite init --cloud</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">2</div>
+      <h3>Налаштування профілю</h3>
+      <p>Створіть акаунт та налаштуйте базові параметри вашого робочого простору:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const config = {
+  workspace: 'my-documentation',
+  owner: 'your-name',
+  theme: 'dark',
+  language: 'uk'
+}
+
+docssite.setup(config)</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">3</div>
+      <h3>Створення першого документа</h3>
+      <p>Створіть новий документ та почніть писати документацію:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">const doc = docssite.createDocument({
+  title: 'Моя перша документація',
+  category: 'Основи',
+  description: 'Посібник по використанню системи',
+  tags: ['beginner', 'tutorial']
+})
+
+doc.content = '# Вітаємо в DocsSite!'
+doc.save()</code></pre>
+      </div>
+    </section>
+
+    <section class="step-section">
+      <div class="step-number">4</div>
+      <h3>Публікація та спільний доступ</h3>
+      <p>Опублікуйте документацію та надайте доступ вашій команді:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>JavaScript</span>
+          <button class="copy-btn" onclick="copyCode(this)">Копіювати</button>
+        </div>
+        <pre><code class="language-javascript">doc.publish({
+  visibility: 'public',
+  allowComments: true,
+  enableVersioning: true
+})
+
+doc.shareWith(['team@example.com'])
+console.log('Документ успішно опублікований!')</code></pre>
+      </div>
+    </section>
+
+    <section class="tips-section">
+      <h3>💡 Корисні поради для новачків</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>📚 Організація змісту</h4>
+          <p>Використовуйте розділи та підрозділи для логічної організації документації. Це полегшить навігацію користувачам</p>
+        </div>
+        <div class="tip-card">
+          <h4>🎨 Форматування тексту</h4>
+          <p>Застосовуйте заголовки, списки та код для видимості. Не забувайте про пробіли між блоками тексту</p>
+        </div>
+        <div class="tip-card">
+          <h4>🔍 SEO Оптимізація</h4>
+          <p>Додавайте правильні ключові слова та теги до документів. Це поліпшить їхню видимість у пошуку</p>
+        </div>
+        <div class="tip-card">
+          <h4>👥 Командна робота</h4>
+          <p>Запросіть колег до редагування. Використовуйте систему коментарів для обговорення змін</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+  // Highlight.js initialization
+  if (typeof hljs !== 'undefined') {
+    hljs.highlightAll()
+  }
+
+  // Copy Code Function
+  function copyCode(button) {
+    const codeBlock = button.parentElement.nextElementSibling
+    const code = codeBlock.querySelector('code').textContent
+    
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = button.textContent
+      button.textContent = '✓ Скопійовано'
+      button.style.background = '#10b981'
+      
+      setTimeout(() => {
+        button.textContent = originalText
+        button.style.background = ''
+      }, 1500)
+    }).catch(err => {
+      console.error('Помилка копіювання:', err)
+      button.textContent = '✗ Помилка'
+    })
+  }
+
+  // Active Link Highlighting
+  function highlightActiveLink() {
+    const currentLocation = location.pathname.split('/').pop() || 'index.html'
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active')
+      if (link.href.includes(currentLocation)) {
+        link.classList.add('active')
+      }
+    })
+  }
+
+  highlightActiveLink()
+
+  // Scroll Animation - Fade In Elements
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1'
+        entry.target.style.transform = 'translateY(0)'
+        observer.unobserve(entry.target)
+      }
+    })
+  }, observerOptions)
+
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('📚 DocsSite — Посібник з управління документацією завантажений!')
+    
+    const animateElements = document.querySelectorAll(
+      '.step-section, .tip-card, .page-header'
+    )
+    
+    animateElements.forEach(el => {
+      el.style.opacity = '0'
+      el.style.transform = 'translateY(20px)'
+      el.style.transition = 'all 0.6s ease'
+      observer.observe(el)
+    })
+
+    createBackToTopButton()
+  })
+
+  // Back to Top Button
+  function createBackToTopButton() {
+    const button = document.createElement('button')
+    button.id = 'back-to-top'
+    button.innerHTML = '⬆️'
+    button.style.cssText = `
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    `
+    
+    document.body.appendChild(button)
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        button.style.display = 'flex'
+        button.style.alignItems = 'center'
+        button.style.justifyContent = 'center'
+      } else {
+        button.style.display = 'none'
+      }
+    })
+    
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+  }
+
+  // Performance Monitoring
+  if (window.performance && window.performance.timing) {
+    window.addEventListener('load', () => {
+      const perfData = window.performance.timing
+      const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart
+      console.log('⏱️ Час завантаження: ' + pageLoadTime + 'ms')
+    })
+  }
+</script>
+
+</body>
+</html>
